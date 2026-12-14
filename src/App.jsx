@@ -1,29 +1,27 @@
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
-import Greeting from './Greetings'
+import MemberCard from './MemberCard'
+
+const team = [
+  { id: 1, name: "Raj", role: "Developer", online: true },
+  { id: 2, name: "Ravi", role: "Teacher", online: false },
+  { id: 3, name: "Shyam", role: "Pilot", online: true },
+  { id: 4, name: "Sownd", role: "Police", online: false },
+  { id: 5, name: "Anna", role: "Driver", online: false },
+];
 
 function App() {
+  const onlineCount = team.filter((m) => m.online).length;
   return (
-    <section id="center">
-      <div className="hero">
-        <img src={heroImg} className="base" width="170" height="179" alt="" />
-        <img src={reactLogo} className="framework" alt="React logo" />
-        <img src={viteLogo} className="vite" alt="Vite logo" />
-      </div>
-      <div>
-        <h1>Get started</h1>
-        <p>
-          <h1>My Team</h1>
-          <Greeting name="Sam" role="Developer" />
-
-          <Greeting name="River" role="Teacher" />
-        </p>
-      </div>
-    </section>
-
+    <div>
+      <h1>
+        TEAM STATUS
+      </h1>
+      <p>{onlineCount} of {team.length} online</p>{
+        team.map((m) => (
+          <MemberCard key={m.id} name={m.name} role={m.role} online={m.online} />
+        ))}
+    </div>
   )
 }
 
-export default App
+export default App;
